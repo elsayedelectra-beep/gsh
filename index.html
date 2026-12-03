@@ -57,7 +57,7 @@
   #direct { display:none; position:fixed; left:10px; bottom:10px; z-index:3; padding:6px 12px; border-radius:16px;
             background:rgba(17,17,17,.75); color:#fff; font:13px system-ui,"Segoe UI",Tahoma,sans-serif; text-decoration:none; }
   #direct:hover { background:var(--green); }
-  @media (min-width:900px) and (pointer:fine) { #direct { display:block; } }
+  /* v109 (3-Dec-2026, Elsayed): "فتح مباشر" button on the laptop removed - stays hidden; the slow-load fallback box below is kept */
   /* رسالة زرار الرجوع */
   #backToast { position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%) translateY(10px);
                background:rgba(17,17,17,.88); color:#fff; padding:10px 18px; border-radius:22px; font:600 14px system-ui,"Segoe UI",Tahoma,sans-serif;
