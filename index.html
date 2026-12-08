@@ -81,7 +81,7 @@
         allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
 <div id="backToast">اضغط رجوع مرة تانية للخروج</div>
 <a id="direct" target="_top" title="لو ظهر خطأ 401 دوس هنا">فتح مباشر ↗</a>
-<div id="fallback"><b>التطبيق مش بيفتح؟</b><span>هيفتح مباشر لوحده كمان ثواني…</span><a id="fbGo" target="_top">افتح مباشر دلوقتي</a></div>
+<div id="fallback"><b>التطبيق مش بيفتح؟</b><span>النت بطيء؟ استنى شوية أو افتحه مباشر</span><a id="fbGo" target="_top">افتح مباشر دلوقتي</a></div>
 <script>
   // رابط التطبيق الأصلى (Apps Script /exec). لو عملت Deploy جديد بلينك مختلف غيّر السطر ده بس.
   var APP_URL = 'https://script.google.com/macros/s/AKfycbwzJ_gI18hLDaTTtogeWoOiiGJGgvXV75FWRIIHUVt2L51JD-ZRVI4gYMAocz2bUmcmbA/exec';
@@ -108,10 +108,15 @@
   window.addEventListener('message', function(e){ if (e.data && e.data.gshApp) { if (!appOk) lsS('gshFrameFail', ''); appOk = true; var fb = document.getElementById('fallback'); if (fb) fb.className = ''; } });
   if (!direct) {
     setTimeout(function(){ if (!appOk) document.getElementById('fallback').className = 'on'; }, 15000);
-    setTimeout(function(){ if (!appOk) {
-      var n = (+lsG('gshFrameFail') || 0) + 1; lsS('gshFrameFail', String(n));
-      if (n >= 2) { lsS('gshDirect', String(Date.now())); lsS('gshFrameFail', ''); }   // فشل مرتين ورا بعض -> مباشر 12 ساعة
-      location.replace(target); } }, 30000);
+    // v110 (8-Dec-2026): بعد 30 ثانية بيفتح مباشر بس لو الإطار خلص تحميل ومردّش (خطأ جوجل/كوكيز) أو عدّى 90 ثانية.
+    // لو النت بطيء والإطار لسه بيحمّل بيستنى (من غير ما يفتح صفحة جوجل بالشريط الأزرق ومن غير ما يحسبها فشل).
+    var T0 = Date.now();
+    (function chk(){ setTimeout(function(){ if (appOk) return;
+      var waited = Date.now() - T0;
+      if (!loaded && waited < 90000) { chk(); return; }   // لسه بيحمّل -> استنى 10 ثوانى كمان
+      if (loaded) { var n = (+lsG('gshFrameFail') || 0) + 1; lsS('gshFrameFail', String(n));
+        if (n >= 2) { lsS('gshDirect', String(Date.now())); lsS('gshFrameFail', ''); } }   // فشل حقيقى مرتين ورا بعض -> مباشر 12 ساعة
+      location.replace(target); }, T0 && Date.now() - T0 < 1000 ? 30000 : 10000); })();
   }
   // ---- شاشة الافتتاح (v3, 18-Nov-2026): فولتميتر + عداد ضغط + اللوجو بلمعة ضوء. بتشتغل وقت تحميل التطبيق وتختفى أول ما يحمّل (2.4 ثانية على الأقل) ----
   var loaded=false, gone=false, MIN=2.4;
@@ -204,7 +209,7 @@
   // ?dbg=1 : سطر صغير تحت يوضح حالة زرار الرجوع (للتشخيص من الموبايل)
   if (DBG) { var dg = document.createElement('div'); dg.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#000;color:#0f0;font:12px monospace;padding:3px 6px;direction:ltr';
     document.body.appendChild(dg); var pops = 0, msgs = 0; addEventListener('popstate', function(){ pops++; }); addEventListener('message', function(e){ if (e.data && (e.data.gshApp || e.data.gshBackRes)) msgs++; });
-    setInterval(function(){ var ua = navigator.userActivation; dg.textContent = 'v108 direct:' + direct + ' guard:' + ((history.state && history.state.gshGuard) || 0) + ' len:' + history.length +
+    setInterval(function(){ var ua = navigator.userActivation; dg.textContent = 'v110 direct:' + direct + ' loaded:' + loaded + ' ok:' + appOk + ' guard:' + ((history.state && history.state.gshGuard) || 0) + ' len:' + history.length +
       ' act:' + (ua ? (ua.isActive ? 'Y' : 'n') + '/' + (ua.hasBeenActive ? 'Y' : 'n') : 'NA') + ' msg:' + msgs + ' pop:' + pops + ' pwa:' + (matchMedia('(display-mode: standalone)').matches ? 'Y' : 'n'); }, 300); }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
