@@ -166,7 +166,7 @@
   // ---- شاشة الافتتاح (v3, 18-Nov-2026): فولتميتر + عداد ضغط + اللوجو بلمعة ضوء. بتشتغل وقت تحميل التطبيق وتختفى أول ما يحمّل (2.4 ثانية على الأقل) ----
   var loaded=false, gone=false, MIN=2.4;
   // ---- v111: الأعلى أداءً فى السنة (أول 3 مرات فى اليوم على كل موبايل) ----
-  var TOP = null, TOP_AT = 2.3, TOP_N = 3;
+  var TOP = null, TOP_AT = 2.3, TOP_N = 1e9;   // v111f (17-Dec-2026, Elsayed): مع كل فتح
   (function(){
     function day(){ var d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
     var t = null; try { t = JSON.parse(lsG('gshTopY') || 'null'); } catch(e){}
