@@ -182,7 +182,7 @@
   });
   function hideSplash(){ if(gone) return; gone=true; sp.className+=' hide'; setTimeout(function(){ sp.className+=' gone'; },400); }
   f.addEventListener('load', function(){ loaded=true; });
-  setTimeout(hideSplash, TOP ? 12000 : 10000);
+  setTimeout(hideSplash, TOP ? 8000 : 10000);   // v111: يختفى لوحده قبل مربع "التطبيق مش بيفتح؟" (15 ثانية)
   function topShow(){
     var L = TOP.list, y = /^\d{4}$/.test(TOP.y) ? TOP.y : String(new Date().getFullYear()), box = document.getElementById('spTop');
     function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
