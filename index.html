@@ -48,6 +48,44 @@
   @keyframes spTrack { to { opacity:1; letter-spacing:.32em; margin-right:-.32em; } }
   @keyframes spFade { to { opacity:1; } }
   @keyframes spSlide { from { transform:translateX(-110%); } to { transform:translateX(260%); } }
+  /* v111 (16-Dec-2026, Elsayed): "الأعلى أداءً فى السنة" بعد اللوجو - أول 3 مرات فى اليوم بس. البيانات من التطبيق نفسه (نفس نقط صفحة المؤشرات) */
+  .sp-center { transition:opacity .45s ease, transform .45s ease; }
+  #splash.top .sp-center { opacity:0; transform:scale(.96); }
+  #spTop { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; opacity:0; pointer-events:none; transition:opacity .5s .15s ease; padding-bottom:70px; box-sizing:border-box; }
+  #splash.top #spTop { opacity:1; }
+  .tp-lg { height:30px; width:auto; opacity:.95; }
+  .tp-k { font:600 10.5px "Segoe UI",Roboto,Arial,sans-serif; color:#0a6b35; letter-spacing:.34em; margin-right:-.34em; text-transform:uppercase; direction:ltr; }
+  .tp-h { font-weight:800; font-size:21px; color:#0b0d0c; margin-top:-4px; display:flex; align-items:center; gap:8px; }
+  .tp-h svg { width:22px; height:22px; }
+  .tp-rule { height:1px; width:150px; background:linear-gradient(90deg,transparent,#0a6b35,transparent); }
+  .tp-pod { display:flex; align-items:flex-end; justify-content:center; gap:8px; direction:ltr; margin-top:6px; }
+  .tp-c { width:31vw; max-width:112px; display:flex; flex-direction:column; align-items:center; direction:rtl; }
+  .tp-av { position:relative; width:58px; height:58px; border-radius:50%; padding:3px; background:var(--ring); box-shadow:0 6px 14px rgba(6,40,20,.18); opacity:0; transform:translateY(10px) scale(.8); }
+  .tp-c.r1 .tp-av { width:76px; height:76px; }
+  .tp-av i { display:flex; width:100%; height:100%; border-radius:50%; overflow:hidden; background:#eef3f0; align-items:center; justify-content:center; font:700 19px "Segoe UI",Roboto,Arial,sans-serif; color:#10582F; font-style:normal; box-shadow:inset 0 0 0 2px #fff; }
+  .tp-av img { width:100%; height:100%; object-fit:cover; display:block; }
+  .tp-av b { position:absolute; bottom:-4px; left:50%; transform:translateX(-50%); min-width:20px; height:20px; border-radius:10px; background:var(--ring); color:#fff; font:800 11px/20px "Segoe UI",Arial,sans-serif; text-align:center; box-shadow:0 0 0 2px #fff; }
+  .tp-c.r1 .tp-av::after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%) no-repeat; background-size:250% 100%; background-position:120% 0; }
+  .tp-n { margin-top:9px; font-weight:700; font-size:12.5px; color:#111; text-align:center; line-height:1.25; height:32px; display:flex; align-items:flex-end; justify-content:center; opacity:0; }
+  .tp-p { font:700 12px "Segoe UI",Roboto,Arial,sans-serif; color:#0a6b35; opacity:0; direction:rtl; }
+  .tp-p span { font-family:inherit; }
+  .tp-blk { width:100%; margin-top:7px; border-radius:10px 10px 3px 3px; background:linear-gradient(180deg,#16733f,#064a24); height:var(--h); transform:scaleY(0); transform-origin:bottom; display:flex; align-items:flex-start; justify-content:center; padding-top:8px; box-sizing:border-box; color:rgba(255,255,255,.92); font:800 20px "Segoe UI",Roboto,Arial,sans-serif; box-shadow:inset 0 1px 0 rgba(255,255,255,.18); }
+  .tp-c.r1 .tp-blk { background:linear-gradient(180deg,#1f8a4c,#0a5a2d); }
+  .tp-c.r1 { --ring:linear-gradient(135deg,#f3d77a,#c9a227 55%,#9c7a12); --h:84px; }
+  .tp-c.r2 { --ring:linear-gradient(135deg,#eef1f0,#aab3ae 55%,#7d8882); --h:62px; }
+  .tp-c.r3 { --ring:linear-gradient(135deg,#f0c39a,#c07a43 55%,#8d5426); --h:46px; }
+  #splash.top .tp-blk { animation:tpGrow .6s cubic-bezier(.22,1,.36,1) forwards; }
+  #splash.top .tp-av { animation:tpPop .6s cubic-bezier(.34,1.56,.64,1) forwards; }
+  #splash.top .tp-n, #splash.top .tp-p { animation:spFade .5s forwards; }
+  #splash.top .r3 .tp-blk { animation-delay:.35s; } #splash.top .r3 .tp-av { animation-delay:.6s; } #splash.top .r3 .tp-n, #splash.top .r3 .tp-p { animation-delay:.75s; }
+  #splash.top .r2 .tp-blk { animation-delay:.5s; }  #splash.top .r2 .tp-av { animation-delay:.8s; } #splash.top .r2 .tp-n, #splash.top .r2 .tp-p { animation-delay:.95s; }
+  #splash.top .r1 .tp-blk { animation-delay:.65s; } #splash.top .r1 .tp-av { animation-delay:1.05s; } #splash.top .r1 .tp-n, #splash.top .r1 .tp-p { animation-delay:1.2s; }
+  #splash.top .r1 .tp-av::after { animation:spSweep 1s 1.6s ease-in-out forwards; }
+  .tp-skip { font-size:11.5px; color:#9aa6a0; margin-top:4px; opacity:0; }
+  #splash.top .tp-skip { animation:spFade .5s 1.8s forwards; }
+  @keyframes tpGrow { to { transform:scaleY(1); } }
+  @keyframes tpPop { to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { #splash.top .tp-blk { transform:none; } }
   @media (prefers-reduced-motion:reduce) { #splash * { animation-duration:.01ms !important; animation-delay:0s !important; transition:none !important; } }
   /* زرار احتياطى للكمبيوتر بس: لو الإطار ظهر فيه خطأ جوجل (401) يفتح التطبيق مباشرة */
   #fallback { display:none; position:fixed; left:12px; right:12px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:5; background:#0b0d0c; color:#fff; border-radius:14px; padding:14px; text-align:center; font-family:Cairo,system-ui,sans-serif; direction:rtl; box-shadow:0 8px 24px rgba(0,0,0,.35); }
@@ -74,6 +112,7 @@
       <div class="sp-tag"><div class="sp-rule"></div><div class="sp-prod">GSH Maintenance · CMMS</div></div>
     </div>
   </div>
+  <div id="spTop" aria-label="الأعلى أداءً"></div>
   <div class="sp-foot"><div class="sp-certs" aria-label="Certifications"><img src="certs/iso9001.png" alt="ISO 9001" onerror="this.remove()"><img src="certs/brcgs.png" alt="BRCGS" onerror="this.remove()"><img src="certs/halal.png" alt="HALAL" onerror="this.remove()"><img src="certs/smrp.png" alt="SMRP CMRP" onerror="this.remove()"><img src="certs/bestpractice.png" alt="Best Practice" onerror="this.remove()"></div><div class="sp-line"></div><div class="sp-say">الصيانة جاهزين دايماً</div></div>
 </div>
 <iframe id="app" title="GSH Maintenance"
@@ -120,9 +159,57 @@
   }
   // ---- شاشة الافتتاح (v3, 18-Nov-2026): فولتميتر + عداد ضغط + اللوجو بلمعة ضوء. بتشتغل وقت تحميل التطبيق وتختفى أول ما يحمّل (2.4 ثانية على الأقل) ----
   var loaded=false, gone=false, MIN=2.4;
-  function hideSplash(){ if(gone) return; gone=true; sp.className='hide'; setTimeout(function(){ sp.className='hide gone'; },400); }
+  // ---- v111: الأعلى أداءً فى السنة (أول 3 مرات فى اليوم على كل موبايل) ----
+  var TOP = null, TOP_AT = 2.3, TOP_N = 3;
+  (function(){
+    function day(){ var d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+    var t = null; try { t = JSON.parse(lsG('gshTopY') || 'null'); } catch(e){}
+    var force = q.has('stars'); q.delete('stars');
+    if (!t || !t.list || !t.list.length || direct) return;
+    var c = (lsG('gshTopShow') || '').split('|'), n = c[0] === day() ? +c[1] || 0 : 0;
+    if (n >= TOP_N && !force) return;
+    if (!force) lsS('gshTopShow', day() + '|' + (n + 1));
+    TOP = t; MIN = 6.2;
+  })();
+  // التطبيق بيبعت الأوائل كل ما يفتح (نفس حساب صفحة المؤشرات) -> بيتحفظوا للمرة الجاية
+  window.addEventListener('message', function(e){
+    var d = e.data && e.data.gshTop; if (!d || !Array.isArray(d.list)) return;
+    if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin || '')) return;
+    var list = d.list.slice(0, 3).map(function(x){ var ph = String(x.ph || '');
+      if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(ph) || ph.length > 140000) ph = '';
+      return {n: String(x.n || '').slice(0, 40), pts: Math.max(0, Math.round(+x.pts || 0)), ph: ph}; }).filter(function(x){ return x.n; });
+    lsS('gshTopY', JSON.stringify({y: String(d.y || '').slice(0, 4), at: Date.now(), list: list}));
+  });
+  function hideSplash(){ if(gone) return; gone=true; sp.className+=' hide'; setTimeout(function(){ sp.className+=' gone'; },400); }
   f.addEventListener('load', function(){ loaded=true; });
-  setTimeout(hideSplash, 10000);
+  setTimeout(hideSplash, TOP ? 12000 : 10000);
+  function topShow(){
+    var L = TOP.list, y = /^\d{4}$/.test(TOP.y) ? TOP.y : String(new Date().getFullYear()), box = document.getElementById('spTop');
+    function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function ini(n){ var w = n.split(/\s+/).filter(Boolean); return ((w[0]||'').charAt(0) + (w[1]||'').charAt(0)).toUpperCase(); }
+    var lg = el('img', 'tp-lg'); lg.src = 'logo.png'; lg.alt = ''; box.appendChild(lg);
+    box.appendChild(el('div', 'tp-k', 'Top performers · ' + y));
+    var h = el('div', 'tp-h'); h.innerHTML = '<svg viewBox="0 0 24 24" fill="#c9a227" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z"/></svg>';
+    h.appendChild(document.createTextNode('الأعلى أداءً فى ' + y)); box.appendChild(h);
+    box.appendChild(el('div', 'tp-rule'));
+    var pod = el('div', 'tp-pod'), cnt = [];
+    [1, 0, 2].forEach(function(i){ var p = L[i]; if (!p) return;
+      var c = el('div', 'tp-c r' + (i + 1)), av = el('div', 'tp-av'), ph = el('i');
+      if (p.ph) { var im = document.createElement('img'); im.alt = ''; im.src = p.ph; im.onerror = function(){ ph.textContent = ini(p.n); }; ph.appendChild(im); } else ph.textContent = ini(p.n);
+      av.appendChild(ph); av.appendChild(el('b', '', String(i + 1))); c.appendChild(av);
+      c.appendChild(el('div', 'tp-n', p.n));
+      var pt = el('div', 'tp-p'), num = el('span', '', '0'); pt.appendChild(num); pt.appendChild(document.createTextNode(' نقطة')); c.appendChild(pt);
+      c.appendChild(el('div', 'tp-blk', String(i + 1)));
+      pod.appendChild(c); cnt.push([num, p.pts, [1.2, .95, .75][i]]); });
+    box.appendChild(pod);
+    box.appendChild(el('div', 'tp-skip', 'المس الشاشة للدخول'));
+    sp.className = 'top';
+    var t0 = null;
+    (function run(ts){ if (gone) return; if (t0 === null) t0 = ts; var t = (ts - t0) / 1000, more = false;
+      cnt.forEach(function(c){ var p = Math.min(1, Math.max(0, (t - c[2]) / 1.1)); if (p < 1) more = true; c[0].textContent = Math.round(c[1] * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US'); });
+      if (more) requestAnimationFrame(run); })(performance.now());
+    sp.addEventListener('click', function(){ if (loaded) hideSplash(); });
+  }
   (function(){
     var GID=0;
     function meter(id,unit,max,lab,okFrom,okTo){
@@ -155,6 +242,7 @@
       var a=6*spring(p2)+(p2>=1?.12*Math.sin(t*1.7+1)+.06*Math.sin(t*7.1):0);
       nv.setAttribute('transform','rotate('+V.ang(Math.max(0,v)).toFixed(2)+' 60 60)');
       np.setAttribute('transform','rotate('+P.ang(Math.max(0,a)).toFixed(2)+' 60 60)');
+      if(TOP && !topShow.on && t>=TOP_AT){ topShow.on = 1; try { topShow(); } catch(e){ TOP = null; MIN = 2.4; } }
       if(loaded && t>=MIN){ hideSplash(); return; }
       requestAnimationFrame(tick);
     }
